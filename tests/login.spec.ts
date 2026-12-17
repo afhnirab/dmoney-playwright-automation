@@ -1,4 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
+import { LoginPage } from '../page/login';
+import { User } from '../page/user';
 let page: Page;
 test.beforeAll(async ({ browser }) => {
     page = await browser.newPage();
@@ -9,9 +11,8 @@ test.afterAll(async () => {
 
 test("Admin can login successfully", async () => {
     await page.goto("https://dmoneyportal.roadtocareer.net/login");
-    await page.getByRole("textbox", { name: "Email or Phone Number" }).fill("admin@dmoney.com");
-    await page.getByRole("textbox", { name: "Password" }).fill("1234");
-    await page.getByRole("button", { name: "Login" }).click();
+    const login = new LoginPage(page);
+    await login.Login("admin@dmoney.com", "1234");
     // await expect(page.getByRole('banner')).toContainText('Admin Dashboard');
     // const headerText = await page.getByText("Admin Dashboard").textContent();
     // expect(headerText).toContain("Admin Dashboard");
@@ -22,26 +23,16 @@ test("Admin can login successfully", async () => {
 });
 
 test("Search by user id", async () => {
-    await page.getByRole('link', { name: 'User List' }).click();
-    await page.getByRole('combobox').first().click();
-    await page.getByRole('option', { name: 'Search by ID' }).click();
-    await page.getByRole('textbox', { name: 'Enter User ID' }).click();
-    await page.getByRole('textbox', { name: 'Enter User ID' }).fill('107320');
-    await page.getByRole('button', { name: 'Search' }).click();
+    const user = new User(page);
+    await user.userSearch("107320");
     await expect(page.locator('tbody')).toContainText('View');
     await page.getByRole('button', { name: 'View' }).click();
     await expect(page).toHaveURL(/.*\/users\/107320\/?/);
+    // await page.pause();
 });
 
 test('Create new user', async () => {
-    await page.getByRole('link', { name: 'Create User' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).fill('test12user');
-    await page.getByRole('textbox', { name: 'Email' }).fill('testcustomer13341s@test.com');
-    await page.getByRole('textbox', { name: 'Password' }).fill('1234');
-    await page.getByRole('textbox', { name: 'Phone Number' }).fill('01512121212');
-    await page.getByRole('textbox', { name: 'NID' }).fill('123456789');
-    await page.getByLabel('', { exact: true }).click();
-    await page.getByRole('option', { name: 'Customer' }).click();
-    await page.getByRole('button', { name: 'Create User' }).click();
-    await page.pause();
+    const user = new User(page);
+    await user.createUser("Test12", "test123wsad@gmail.com", "1234", "01512123212", "123486789")
+    // await page.pause();
 });
