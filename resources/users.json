@@ -1,0 +1,23 @@
+[
+  {
+    "fullName": "Oliver Goldner V",
+    "email": "testUser6597@gmail.com",
+    "password": "1234",
+    "phoneNumber": "01771361055",
+    "nid": "2356458795314"
+  },
+  {
+    "fullName": "Anita Marvin Jr.",
+    "email": "testUser4277@gmail.com",
+    "password": "1234",
+    "phoneNumber": "01778141611",
+    "nid": "2356458795314"
+  },
+  {
+    "fullName": "Christian Bogisich-Langosh",
+    "email": "testUser3348@gmail.com",
+    "password": "1234",
+    "phoneNumber": "01772685164",
+    "nid": "2356458795314"
+  }
+]
